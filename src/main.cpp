@@ -1,18 +1,31 @@
 #include <Arduino.h>
 
-// put function declarations here:
-int myFunction(int, int);
+unsigned long lastPrintMs {};
+unsigned long count {};
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+constexpr unsigned long kPrintIntervalMs = 1000;
+
+void setup()
+{
+  // Setup code here. Runs once.
+
+  // Initialize serial communication
+  Serial.begin(115200);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
+void loop()
+{
+  // Main code here.
+
+  unsigned long nowMs = millis();
+  if (nowMs - lastPrintMs >= kPrintIntervalMs)
+  {
+    lastPrintMs = nowMs;
+    count++;
+    Serial.println(count);
+  }
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
-}
+//-------------------------------------------------
+
+// Function definitions here:
