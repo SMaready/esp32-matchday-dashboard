@@ -68,3 +68,24 @@ sudo usermod -aG dialout $USER
   including the blank gaps around the 800 x 480 picture).
 - The image lives in PSRAM. A bounce buffer copies 10 rows at a time into
   faster memory to help keep the picture from drifting.
+
+---
+
+## 2026-12-30: First label with LVGL
+
+- **Goal:** Show "Manchester United" on the screen using LVGL.
+- **How it works:** I create a label, and LVGL works out its pixels and draws them into a small buffer in fast RAM. LVGL then calls my `flushDisplay` function, which copies those pixels into the framebuffer in PSRAM. The hardware keeps sending the framebuffer to the screen about 39 times a second.
+
+### Things that tripped me up
+
+I was mostly confused about the purpose of each component: the buffer, the display driver, and drawing in rows rather than the entire screen.
+
+- **The buffer** is a small workspace in fast RAM. LVGL finishes drawing each piece there before it is copied to the screen.
+- **The display driver** is a struct of settings that tells LVGL about my screen: its size, which buffer to use, and which function to call when pixels are ready.
+- **Drawing in rows** means LVGL fills the screen in strips of up to 40 rows, reusing the same buffer each time. A full screen takes 12 strips.
+
+### Decisions
+
+- **40-row draw buffer:** Why not the whole screen? A full screen would require 800 * 480 * 2 bytes = 768,000 bytes, and the chip only has about 512 KB of fast internal RAM. 40 rows takes 64,000 bytes. More rows would use more RAM, and fewer rows would mean more work per redraw.
+
+> **Takeaway:** When memory is limited, do the work in small pieces and reuse the same memory for each one.
