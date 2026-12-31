@@ -56,3 +56,15 @@ sudo usermod -aG dialout $USER
 - **Why not `delay()`:** It stops everything else in `loop()`, and the display will need regular updates.
 
 > **Takeaway:** Subtracting unsigned times still works when `millis()` wraps back to zero.
+
+---
+
+## 2026-12-30: First picture on the screen
+
+- Ran Waveshare's color bar demo as a separate PlatformIO project.
+- Libraries that work with Arduino 3.3.12: ESP32_Display_Panel v2.0.0,
+  ESP32_IO_Expander v2.0.0, esp-lib-utils v0.2.3.
+- The screen refreshes at 39 FPS: 16 MHz pixel clock / (820 x 500 pixels,
+  including the blank gaps around the 800 x 480 picture).
+- The image lives in PSRAM. A bounce buffer copies 10 rows at a time into
+  faster memory to help keep the picture from drifting.
