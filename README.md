@@ -4,6 +4,8 @@ A wall-mounted football dashboard for Manchester United, LA Galaxy and Chivas, r
 
 > **Status:** in progress.
 
+See the [learning log](docs/learning-log.md) for problems I solved along the way.
+
 ## Planned features
 
 - Next match for each team, with kickoff in local time
